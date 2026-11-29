@@ -28,6 +28,19 @@ The objective is to compare their ability to identify observations labelled as p
 > **Note:** This is a historical machine learning experiment for academic and research purposes. It is not a live trading system or investment recommendation.
 
 ---
+## Live Dashboard
+
+**[Open the NIFTY 50 Correction-Risk Prediction Dashboard](https://nifty50-correction-risk-prediction-a8jjobqc4xuqjcs59l3bhm.streamlit.app/)**
+
+The interactive Streamlit dashboard provides:
+
+- Historical NIFTY 50 correction-risk analysis
+- Logistic Regression and Random Forest model comparisons
+- Model performance metrics and visualizations
+- Experimental live market-data predictions
+- Downloadable analysis outputs
+
+**Note:** The live-data functionality is experimental. Market quotes may be delayed or incomplete. This project is for academic and research purposes and is not an investment recommendation.
 
 ## 2. Project Objectives
 
