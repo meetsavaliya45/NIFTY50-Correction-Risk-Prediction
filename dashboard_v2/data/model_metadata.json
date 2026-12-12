@@ -1,0 +1,34 @@
+{
+  "project": "NIFTY 50 Correction-Risk Prediction",
+  "target": "correction_within_20d",
+  "target_meaning": "1 = qualifying correction within next 20 available dataset observations; 0 = otherwise",
+  "selected_model": "Logistic Regression",
+  "decision_threshold": 0.585,
+  "features": [
+    "nifty_return_5d",
+    "nifty_return_20d",
+    "nifty_return_60d",
+    "drawdown",
+    "days_since_peak",
+    "max_drawdown_20d",
+    "vix_close_change_1d",
+    "vix_close_pct_change_1d",
+    "usdinr_return_5d_lag1"
+  ],
+  "development_rows": 2608,
+  "test_rows": 441,
+  "embargo_rows_before_test": 20,
+  "validation_protocol": "5-fold expanding-window TimeSeriesSplit with 300-row validation windows and 20-row gap; OOF predictions used for model selection and threshold selection.",
+  "missing_value_policy": "Median imputation learned on development data within pipeline; missingness indicator included.",
+  "probability_note": "predict_proba is a model-estimated probability; calibration is assessed separately and is not guaranteed.",
+  "risk_bands": {
+    "Low": "<35%",
+    "Moderate": "35% to <60%",
+    "High": ">=60%"
+  },
+  "production_model_fit_rows": 3069,
+  "production_model_fit_end_date": "2026-11-05",
+  "evaluation_model_file": "nifty50_correction_model_evaluation_only.joblib",
+  "production_model_file": "nifty50_correction_model.joblib",
+  "test_metrics_refer_to": "evaluation-only model trained on development data and tested on final chronological holdout; production model is refit on all rows after evaluation."
+}
