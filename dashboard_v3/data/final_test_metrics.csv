@@ -1,0 +1,2 @@
+selected_model,decision_threshold,development_rows,test_rows,test_start,test_end,test_positive_rate,accuracy,precision,recall,f1,pr_auc,roc_auc,brier_score
+Logistic Regression,0.585,2608,441,2024-07-08,2026-11-05,0.2766439909297052,0.764172335600907,0.5459183673469388,0.8770491803278688,0.6729559748427673,0.6957787790800619,0.8668996351302739,0.18698029516512882
