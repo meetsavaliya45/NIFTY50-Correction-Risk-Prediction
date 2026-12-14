@@ -1,0 +1,41 @@
+{
+  "project": "NIFTY 50 Correction-Risk Prediction",
+  "target": "correction_within_20d",
+  "target_meaning": "For eligible observations only: 1 = at least one of the next 20 available observations closes at or below 90% of the fixed reference peak at t; 0 = none of the next 20 closes reaches that threshold. Observations already at/below the threshold are excluded from model-ready data.",
+  "selected_model": "Logistic Regression",
+  "decision_threshold": 0.585,
+  "features": [
+    "nifty_return_5d",
+    "nifty_return_20d",
+    "nifty_return_60d",
+    "drawdown",
+    "days_since_peak",
+    "max_drawdown_20d",
+    "vix_close_change_1d",
+    "vix_close_pct_change_1d",
+    "usdinr_return_5d_lag1"
+  ],
+  "development_rows": 2608,
+  "test_rows": 441,
+  "embargo_rows_before_test": 20,
+  "validation_protocol": "5-fold expanding-window TimeSeriesSplit with 300-row validation windows and 20-row gap; OOF predictions used for model selection and threshold selection.",
+  "missing_value_policy": "Median imputation learned on development data within pipeline; missingness indicator included.",
+  "probability_note": "predict_proba is a model-estimated probability; calibration is assessed separately and is not guaranteed.",
+  "risk_bands": {
+    "Low": "<35%",
+    "Moderate": "35% to <60%",
+    "High": ">=60%"
+  },
+  "production_model_fit_rows": 3069,
+  "production_model_fit_end_date": "2026-11-05",
+  "evaluation_model_file": "nifty50_correction_model_evaluation_only.joblib",
+  "production_model_file": "nifty50_correction_model.joblib",
+  "test_metrics_refer_to": "evaluation-only model trained on development data and tested on final chronological holdout; production model is refit on all rows after evaluation.",
+  "target_definition": {
+    "reference_peak": "Maximum NIFTY 50 close from t-251 through t (252 available observations including t)",
+    "correction_threshold": "90% of the reference peak, fixed at prediction observation t for the full forward horizon",
+    "positive_label": "Current close is above the threshold and at least one close in t+1 through t+20 is at or below the fixed threshold",
+    "negative_label": "Current close is above the threshold and none of the closes in t+1 through t+20 is at or below the fixed threshold",
+    "eligibility": "Observations already at or below the threshold, incomplete 252-observation warm-up rows, and the final 20 rows with incomplete forward labels are excluded from model-ready data"
+  }
+}
