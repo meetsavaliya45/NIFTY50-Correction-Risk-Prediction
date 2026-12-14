@@ -1,5 +1,5 @@
 NIFTY 50 Correction Risk Dashboard v3
-# NIFTY 50 Correction Radar — Dashboard v2 
+# NIFTY 50 Correction Radar — Dashboard v3
 Streamlit dashboard using the finalized Logistic Regression model and a separate on-demand daily market-data scoring pipeline.
 
 ## Run locally
